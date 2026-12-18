@@ -187,10 +187,19 @@ button:focus-visible { outline: 3px solid #e4c985; outline-offset: 3px; }
 
 .piece-description {
   max-width: 760px;
-  margin: 0 auto 18px;
+  margin: 0 auto 10px;
   text-align: center;
   color: #d3d0c8;
   line-height: 1.6;
+}
+
+.piece-guide {
+  max-width: 760px;
+  margin: 0 auto 18px;
+  text-align: center;
+  color: var(--sand);
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
 }
 
 .piece-actions {

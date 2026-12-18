@@ -4,28 +4,36 @@ import { logEvent, exportCSV } from './qa.js';
 
 const pieces = [
   {
-    title: 'Tyrannosaurus rex',
-    era: 'Cretácico superior · 68–66 Ma',
-    description: 'Uno de los grandes depredadores terrestres conocidos. Sus mandíbulas podían aplicar una fuerza extraordinaria sobre presas y huesos.',
-    color: '#9d7042',
-  },
-  {
-    title: 'Triceratops',
-    era: 'Cretácico superior · 68–66 Ma',
-    description: 'Dinosaurio herbívoro de cuatro patas con tres cuernos faciales y una gran gola ósea utilizada para exhibición y defensa.',
-    color: '#7b8a58',
-  },
-  {
     title: 'Stegosaurus',
-    era: 'Jurásico superior · 155–150 Ma',
-    description: 'Reconocible por las placas óseas de su espalda y las púas terminales de su cola, que podía usar como defensa.',
+    era: 'Jurásico tardío · Herbívoro',
+    description: 'Dos filas de placas recorrían su espalda. Al final de la cola tenía largas púas que podía utilizar para defenderse. Aunque las placas son lo primero que llama la atención, la cola era su arma más evidente.',
+    guide: 'Fíjate en la cola.',
+    question: '¿En qué dirección apuntan las púas?',
     color: '#9a8051',
   },
   {
-    title: 'Ammonites',
-    era: 'Jurásico y Cretácico · 200–66 Ma',
-    description: 'Moluscos marinos de concha espiralizada emparentados con los pulpos y calamares actuales.',
-    color: '#7c9b99',
+    title: 'Brachiosaurus',
+    era: 'Jurásico tardío · Herbívoro',
+    description: 'Sus patas delanteras eran más largas que las traseras. Esa diferencia elevaba los hombros y, junto con su largo cuello, le permitía alcanzar hojas a gran altura.',
+    guide: 'Fíjate en los hombros.',
+    question: 'Si lo miras de lado, ¿hacia dónde se inclina el lomo?',
+    color: '#6f866f',
+  },
+  {
+    title: 'Triceratops',
+    era: 'Cretácico tardío · Herbívoro',
+    description: 'Tenía dos cuernos largos sobre los ojos y uno más corto sobre la nariz. Detrás del cráneo se extendía una gran estructura ósea que cubría parte del cuello. Su boca terminaba en un pico con el que cortaba plantas.',
+    guide: 'Fíjate en la cabeza.',
+    question: '¿Puedes localizar los tres cuernos y el borde de la gola ósea?',
+    color: '#7b8a58',
+  },
+  {
+    title: 'Tyrannosaurus rex',
+    era: 'Cretácico tardío · Carnívoro',
+    description: 'Caminaba sobre dos patas y utilizaba la larga cola para equilibrar el cuerpo. Sus mandíbulas alojaban dientes gruesos y curvados. A diferencia del Triceratops, tenía los dientes en la parte delantera de la boca en lugar de un pico.',
+    guide: 'Fíjate en la silueta.',
+    question: '¿Qué parte del cuerpo se prolonga por detrás de las patas para compensar el peso de la cabeza?',
+    color: '#9d7042',
   },
 ];
 
@@ -34,6 +42,7 @@ const elements = {
   pieceTitle: document.querySelector('#piece-title'),
   pieceEra: document.querySelector('#piece-era'),
   pieceDescription: document.querySelector('#piece-description'),
+  pieceGuide: document.querySelector('#piece-guide'),
   pieceVisual: document.querySelector('#piece-visual'),
   model: document.querySelector('#model'),
   viewerModel: document.querySelector('#viewer-model'),
@@ -140,6 +149,7 @@ function renderPiece() {
   elements.pieceTitle.textContent = piece.title;
   elements.pieceEra.textContent = piece.era;
   elements.pieceDescription.textContent = piece.description;
+  elements.pieceGuide.textContent = `${piece.guide} ${piece.question}`;
   elements.model.style.setProperty('--model-color', piece.color);
   elements.viewerModel.style.setProperty('--model-color', piece.color);
   elements.viewerTitle.textContent = piece.title;
