@@ -71,7 +71,8 @@ async function loadVision() {
 
         sensors.vision = module.initVisionSensor(
             dispatchEvent,
-            updateSensorStatus
+            updateSensorStatus,
+            { previewElement: $("camera-preview") }
         );
     } catch (error) {
         console.warn("Módulo de visión no disponible:", error);
@@ -175,6 +176,26 @@ export function updateSensorStatus(sensor, status, message = "") {
     element.className = `status-${status}`;
 
     $(`${sensor}-message`).textContent = message;
+
+    if (sensor === "vision") {
+        const previewBox = document.querySelector(".camera-preview-box");
+        const previewPlaceholder =
+            $("camera-preview-placeholder");
+
+        previewBox.classList.toggle("is-active", status === "active");
+
+        if (status === "active") {
+            previewPlaceholder.textContent = "Cámara activa";
+        } else if (status === "paused") {
+            previewPlaceholder.textContent = "Cámara en pausa";
+        } else if (status === "denied") {
+            previewPlaceholder.textContent = "Cámara bloqueada";
+        } else if (status === "error") {
+            previewPlaceholder.textContent = "Cámara no disponible";
+        } else {
+            previewPlaceholder.textContent = "Cámara detenida";
+        }
+    }
 }
 
 // Registro de una acción aceptada.

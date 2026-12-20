@@ -219,6 +219,46 @@ button:disabled {
     font-size: 0.95rem;
 }
 
+.camera-preview-box {
+    position: relative;
+    width: 180px;
+    height: 112px;
+    overflow: hidden;
+    background: #0a110d;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.camera-preview-box video {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #050806;
+    transform: scaleX(-1);
+    opacity: 0;
+    transition: opacity 180ms ease;
+}
+
+.camera-preview-box span {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    background:
+        radial-gradient(circle at center, #26382d 0, #101813 65%, #0a110d 100%);
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.camera-preview-box.is-active span {
+    display: none;
+}
+
 .status-active {
     color: #81d6a0;
 }
@@ -520,6 +560,11 @@ button:disabled {
 
     .sensor-item {
         flex-basis: 45%;
+    }
+
+    .camera-preview-box {
+        width: 160px;
+        height: 100px;
     }
 
     .museum-dialog {

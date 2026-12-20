@@ -132,6 +132,7 @@ export function initVisionSensor(dispatchEvent, updateSensorStatus, options = {}
     if (video) {
       video.pause();
       video.srcObject = null;
+      video.style.opacity = '0';
     }
   }
 
@@ -303,13 +304,57 @@ export function initVisionSensor(dispatchEvent, updateSensorStatus, options = {}
       }
 
       captureVideo.srcObject = mediaStream;
+      captureVideo.style.opacity = '0';
       await captureVideo.play();
+
+      if (captureVideo.readyState < 2) {
+        await new Promise((resolve, reject) => {
+          const timeout = setTimeout(
+            () => reject(new Error('La cámara no produjo imagen')),
+            8000,
+          );
+
+          captureVideo.onloadeddata = () => {
+            clearTimeout(timeout);
+            captureVideo.onloadeddata = null;
+            resolve();
+          };
+
+          captureVideo.onerror = () => {
+            clearTimeout(timeout);
+            captureVideo.onerror = null;
+            reject(new Error('No se pudo reproducir la cámara'));
+          };
+        });
+      }
 
       if (pausedRequested) {
         stopCapture();
         return;
       }
 
+      await new Promise((resolve, reject) => {
+        if (typeof captureVideo.requestVideoFrameCallback === 'function') {
+          const timeout = setTimeout(
+            () => reject(new Error('La cámara no produjo un fotograma visible')),
+            8000,
+          );
+
+          captureVideo.requestVideoFrameCallback(() => {
+            clearTimeout(timeout);
+            resolve();
+          });
+        } else {
+          resolve();
+        }
+      });
+
+      if (pausedRequested) {
+        stopCapture();
+        return;
+      }
+
+      captureVideo.style.opacity = '1';
       running = true;
       updateSensorStatus('vision', 'active', 'Cámara activa');
       startDetectionLoop();

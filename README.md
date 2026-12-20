@@ -49,3 +49,17 @@ Cuando esté implementada la interfaz, abre la carpeta completa en WebStorm y la
 ## Entrega
 
 Código modular, memoria de hasta 6 páginas y demo de 5 minutos. No subáis grabaciones, credenciales ni datos personales de las pruebas al repositorio público.
+
+## Aplicación integrada
+
+La entrada principal es `rol-1/index.html`. Desde esa página se cargan el catálogo, la voz
+de `rol-2`, la visión de `rol-3`, el registro CSV y los visores 3D/AR.
+
+Abre el proyecto mediante un servidor local, por ejemplo:
+
+```powershell
+py -m http.server 8000 --bind 127.0.0.1
+```
+
+Después visita http://127.0.0.1:8000/rol-1/. Usa Chrome o Edge en `localhost` o HTTPS
+para activar los permisos de cámara y voz.
