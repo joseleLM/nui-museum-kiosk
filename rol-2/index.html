@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de voz · Museo de historia natural</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f3eb;color:#153e37;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1020px,94%);margin:38px auto}
+header,section{padding:clamp(18px,3vw,32px);border-radius:18px}
+header{background:#123e35;color:white}
+header small{color:#f3cd81;letter-spacing:2px}
+h1,h2{font-family:Georgia,serif;margin:4px 0 12px;line-height:1.15}
+h1{font-size:clamp(30px,5vw,52px)}
+section{background:white;border:1px solid #deded3}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:16px 0}
+label{flex:1;min-width:120px;font-size:14px;font-weight:600}
+input,select,button{font:inherit;border:1px solid #9faea6;border-radius:9px;padding:10px;min-height:44px}
+input,select{width:100%;margin-top:5px;background:white;color:inherit}
+button{background:#15584c;color:white;font-weight:600;cursor:pointer;border:none}
+button:hover{background:#103e36}
+.alt{background:#e2eee8;color:#174f42}
+.alt:hover{background:#c9e6d9}
+:focus-visible{outline:3px solid #bc6721;outline-offset:3px}
+output{display:block;background:#f4f3ec;padding:12px;border-radius:8px;font-weight:600}
+[data-state=active]{background:#d1f6d8}
+[data-state=error],[data-state=denied]{background:#ffe0cc;color:#812c12}
+.scroll{overflow:auto;max-height:300px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid #ddd}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+</style>
+<main>
+<header><small>HISTORIA NATURAL &nbsp; / &nbsp; ROL 02</small>
+<h1>Voz y pruebas del museo</h1>
+Prueba el micrófono o simula una orden. La matriz de usuarios se rellena por separado.
+</header>
+<div class="grid">
+<section>
+<h2>Micrófono</h2>
+<output id="status">Sin activar</output>
+<div class="row"><button id="start">Activar</button><button class="alt" id="pause">Pausar</button></div>
+<p>Siguiente · Avanza · Anterior · Volver · Ayuda · Instrucciones</p>
+<output id="last">Sin eventos</output>
+<p>La aplicación no guarda audio ni transcripciones. El navegador puede enviar audio a su servicio de reconocimiento.</p>
+<button id="events" class="alt">Exportar eventos de voz</button>
+</section>
+<section>
+<h2>Simulador sin micro</h2>
+<p>Usa el mismo filtro que la escucha real. Prueba «no siguiente» y compara 69 % con 70 %.</p>
+<form id="sim">
+<label>Orden<input id="phrase" value="Siguiente" required></label>
+<div class="row"><label>Confianza (%)<input type="number" min="0" max="100" required value="95" id="confidence"></label>
+<button>Evaluar</button></div>
+</form>
+<output id="result">Esperando una orden</output>
+<p>La simulación no se exporta ni mueve el catálogo.</p>
+</section>
+</div>
+<section>
+<h2>Pruebas con usuarios</h2>
+<p>Observa la aplicación completa en otra ventana. Inicia el cronómetro al dar la orden o hacer el gesto y páralo al ver la respuesta. Puedes escribir la medida a mano. Deja los milisegundos vacíos si no hubo respuesta.</p>
+<form id="trial">
+<div class="row">
+<label>Usuario<select id="user"><option>U1</option><option>U2</option><option>U3</option></select></label>
+<label>Entrada<select id="test"></select></label>
+<label>Esperado<input id="expected" readonly></label>
+<label>Observado<select id="actual" required><option value="">Selecciona…</option></select></label>
+</div>
+<div class="row">
+<label>Latencia (ms)<input id="ms" min="0" type="number" placeholder="Sin medida"></label>
+<button type="button" class="alt" id="clock">Iniciar cronómetro</button>
+<button>Guardar intento</button>
+</div>
+</form>
+<output id="summary">Sin intentos registrados</output>
+<div class="scroll"><table>
+<thead><tr><th>Usuario</th><th>Entrada</th><th>Esperado</th><th>Observado</th><th>ms</th><th>Resultado</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<div class="row"><button id="matrix">Exportar matriz CSV</button><button id="undo" class="alt">Deshacer último</button></div>
+<small>Datos temporales. Descarga ambos CSV antes de recargar o cerrar. La tasa de falsos positivos se calcula solo sobre las pruebas que esperan silencio.</small>
+</section>
+</main>
+<script type="module" src="./js/lab.js"></script>
+</html>
